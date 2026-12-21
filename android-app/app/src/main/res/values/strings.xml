@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chalchitra</string>
+    <string name="brand_tagline">100% offline · by AirSilo</string>
+    <string name="open_media">Open Video / Audio</string>
+    <string name="scan_device">Scan Device Media</string>
+    <string name="new_playlist">New Playlist</string>
+</resources>
