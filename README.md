@@ -1,14 +1,16 @@
 <div align="center">
 
-# Chalchitra
+<img src="./assets/logo.svg" alt="Chalchitra Logo" width="68" height="68" />
 
-**A minimal, fully offline media player for Windows.**
+# Chalchitra — Windows & Android 14+
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Platform: Windows 10+](https://img.shields.io/badge/Platform-Windows%2010%2B-lightgrey.svg)]()
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)]()
+**A fast, plug-and-play, 100% offline media player & native Music Mode suite.**
 
-Made by [AirSilo](https://airsilo.space)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-7565FF?style=flat-square)](LICENSE)
+[![Windows x64](https://img.shields.io/badge/Windows%20x64-v2.1.0%20(libmpv)-00D9E8?style=flat-square)](#windows-desktop-v210)
+[![Android 14+](https://img.shields.io/badge/Android%2014%2B-v1.2.1%20(Auto--Hybrid)-34D399?style=flat-square)](#android-14-v121)
+
+Made by [AirSilo](https://airsilo.space) · [Chalchitra Web Page](https://airsilo.space/chalchitra/)
 
 </div>
 
@@ -16,164 +18,97 @@ Made by [AirSilo](https://airsilo.space)
 
 ## Overview
 
-Chalchitra is a lightweight, privacy-first video player for Windows. It plays almost every popular video format out of the box, works entirely offline, and contains no telemetry, analytics, or network calls of any kind.
+**Chalchitra** is an offline-first, zero-telemetry media player engineered by **AirSilo** for both **Windows Desktop** and **Android 14+**. It plays local video, HDR streams, and lossless music out of the box with zero ads, zero analytics, and zero outbound network calls.
 
-Built with **Python**, **PySide6 (Qt 6)**, and **mpv** for playback.
+| Platform | Version | Core Engine | Source Location |
+| :--- | :--- | :--- | :--- |
+| **Windows 10/11 (x64)** | `v2.1.0` | PySide6 6.12 (Qt 6) + `libmpv` (`mpv v0.42` / FFmpeg) | [`src/main.py`](src/main.py) |
+| **Android 14+ (`API 34+`)** | `v1.2.1` (`versionCode = 23`) | Auto-Hybrid: `Media3 ExoPlayer 1.5.1` + `Jellyfin FFmpeg 1.5.0+1` + `libmpv 1.0.0` | [`../chalchitra-android/`](../chalchitra-android/app/build.gradle.kts) |
 
-## Features
+---
 
-- **Broad format support** — MP4, MKV, AVI, MOV, WebM, FLV, WMV, M4V, TS, MPG, MPEG, M2TS, OGV, 3GP
-- **Hardware-accelerated decoding** via mpv (auto-selected)
-- **Frameless custom UI** with mint accent, Roboto + Material Symbols
-- **Full track control** — switch audio, video, and subtitle tracks mid-playback
-- **Subtitle styling** — font family, size, bold, text color, outline color, outline size, with live preview
-- **Load custom fonts** — drop any `.ttf` or `.otf` into Subtitle Settings
-- **Audio sync offset** — correct any drift between audio and video (±1 s in 0.1 s steps)
-- **Audio channel modes** — Auto, Mono, Stereo, 5.1, 7.1
-- **HDR modes** — Auto, On (passthrough), Off (tone-map to SDR)
-- **Playback speed** — 0.25× to 4× with one-key cycling
-- **Resume position** — remembers where you left off, per file
-- **Recent files** — quick access to the last 10 played files
-- **Playlist** — multi-file drop, next/prev, jump to item
-- **Remember last import folder** — file dialog reopens where you last picked a file
-- **Window geometry persistence** — position, size, and maximize state survive restarts
-- **Fullscreen with auto-hide** — bars and cursor fade away after 2.2 s idle
-- **Drag-and-drop** — drop files onto the window to play
-- **Right-click integration** — "Play with Chalchitra" on every video file
+## Windows Desktop (`v2.1.0`)
 
-## Screenshots
+### What's Included in Desktop `v2.1.0`
+- **AirSilo Dark Theme & High-Resolution Squircle Logo** — Restyled `#101115` / `#1A1C22` dark base with darkened `#0C0D12` top/bottom bars, `#00D9E8` cyan-blue primary & `#7565FF` accents, bundled `Bricolage Grotesque`, `DM Sans`, and `IBM Plex Mono` website fonts, and regenerated high-res `icon.ico` / `icon.png`.
+- **Timeline Thumbnail Scrub & Chapters** — Hover the seek bar for live video frame previews + chapter titles (`ThumbnailWorker` via `libmpv` SW render API), with chapter tick marks drawn directly on the seek groove (`PgUp`/`PgDn` & menu).
+- **Bottom-Bar Aspect Ratio, Flip/Rotate, Snapshot & Record** — Quick Aspect Ratio selector (`AR: Auto`), Flip/Rotate (`hflip`/`vflip`/`rotate`), Snapshot (`S`), and live `.mkv` stream recording (`R`) right on the bottom control bar.
+- **Set Frame as Desktop Wallpaper** — Capture any clean video frame directly as your Windows desktop wallpaper from the menu.
+- **Ctrl + Scroll Zoom** — Smoothly zoom in/out (`Ctrl+Wheel`, reset `Ctrl+0`).
+- **Translucent Corner OSD Pill & Media Inspector (`Ctrl+I`)** — Floating frosted status pill for instant action feedback plus a detailed stream/codec/HDR inspector dialog.
+- **Playlists, Audio Sync & Subtitles** — Docked playlist drawer, Create Playlist builder, persistent saved playlists (`%LOCALAPPDATA%\Chalchitra\playlists`), `.m3u`/`.m3u8` import & export, live `AudioSyncDialog` (`D`, `-30.00s` to `+30.00s`), `QPainter` subtitle preview, external `.srt`/`.ass`/`.vtt` loader, single-instance Explorer launching, and clean right-click cursor reveal/auto-hide in fullscreen.
 
-> Screenshots coming soon.
+### Desktop Keyboard Shortcuts
 
-## System requirements
+| Key | Action | Key | Action |
+| :--- | :--- | :--- | :--- |
+| `Space` | Play / pause | `Shift+V` | Subtitle settings |
+| `←` / `→` | Seek ∓5 s | `D` | Manual Audio Sync dialog |
+| `↑` / `↓` | Seek ±30 s | `J` / `K` / `Shift+J` | Audio delay -0.1s / +0.1s / reset |
+| `Shift+↑` / `Shift+↓` | Volume ±5% | `[` / `]` / `\` | Speed down / up / reset 1× |
+| `+` / `-` | Volume up / down | `H` | Cycle HDR mode |
+| `F` / Double-click | Toggle fullscreen | `L` | Toggle Playlist drawer |
+| `Esc` | Exit fullscreen | `N` / `P` | Next / previous in playlist |
+| `M` | Mute | `S` / `R` | Frame snapshot / Record `.mkv` |
+| `A` / `V` | Cycle audio / subtitle track | `Ctrl+O` / `Ctrl+I` / `Ctrl+Q` | Open media / Inspector / Quit |
 
-- **Windows 10 or 11 (64-bit only)**
-- ~250 MB disk space for the installed app
+### Building Windows Desktop from Source
 
-## Installation
+1. Place `libmpv-2.dll` inside `libs/` (see [libs/README.md](libs/README.md)).
+2. Create & activate a virtual environment:
+   ```powershell
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   pip install PySide6 python-mpv Pillow pyinstaller
+   ```
+3. Run locally:
+   ```powershell
+   python src/main.py
+   ```
+4. Build standalone bundle & Inno Setup installer (`Chalchitra-Setup-2.1.0.exe` / Portable `.zip`):
+   ```powershell
+   pyinstaller --clean --noconfirm Chalchitra.spec
+   python installer/make_wizard_images.py
+   iscc installer/Chalchitra.iss
+   ```
 
-### Option 1 — Installer (recommended)
+---
 
-Download the latest `Chalchitra-Setup-<version>.exe` from the [Releases](https://github.com/airsilo/chalchitra/releases) page.
+## Android 14+ (`v1.2.1`)
 
-Double-click and follow the wizard. The installer:
+Android project lives in [`chalchitra-android`](../chalchitra-android/) (`space.airsilo.chalchitra`, Kotlin `2.1.0` + Jetpack Compose `2025.01.00` + Material 3, `minSdk = 34`, `targetSdk = 35`).
 
-- Places the app in `%LOCALAPPDATA%\Programs\Chalchitra\`
-- Adds Start menu and (optionally) desktop shortcuts
-- Registers Chalchitra in "Open with" for common video formats
-- Adds a "Play with Chalchitra" right-click entry
-- Provides a working uninstaller in Settings → Apps
+### Auto-Hybrid Playback Engine
+- **Auto (Plug & Play Default):** Uses **Media3 ExoPlayer 1.5.1** hardware video decoding + **Jellyfin FFmpeg Decoder 1.5.0+1** for AC-3 / E-AC-3 / DTS / TrueHD / Opus audio and smooth 4K60 playback.
+- **Automatic / Manual Fallback (`libmpv`):** Falls back to `dev.jdtech.mpv:libmpv:1.0.0` (`libmpv.so` + FFmpeg + `libass` + `dav1d`) with selectable Fast / Balanced / Quality profiles.
 
-Your settings are preserved between installs and uninstalls. They live in:
-%LOCALAPPDATA%\Chalchitra\settings.ini
+### Mobile Video Player & Gestures
+- **Hold-to-2× Speed** — Long-press anywhere during playback for instant `2×` speed; release to return to normal speed.
+- **Animated `-10s / +10s` Seek Ripples** — Curved double-tap ripple indicators on left/right sides.
+- **Icon-Only Brightness & Volume Overlays (`150%` Boost)** — Non-overlapping vertical slider overlays during vertical swipes, with software loudness boost up to `150%`.
+- **Subtitle Styling (Per Video)** — Font size, color, shadow/background box, vertical offset, and external `.srt`/`.ass`/`.ssa`/`.vtt` files remembered per video.
+- **Video-to-Audio & Countdown** — One-tap **Play in Background** via notification shade media controls + 5-second Next Episode countdown card.
+- **Orientation & Aspect Controls** — Auto-rotates cleanly between `16:9` landscape and `9:16` vertical videos, PiP, Flip H/V, Rotate `90°`, Native Android Share, Set as Wallpaper, and Media Inspector.
 
-text
+### Dedicated Music Mode
+- **Album Art & System Mini-Player** — Persistent in-app mini-player and Android 14+ lock-screen / notification shade media card (`ChalchitraMusicService.kt`).
+- **Dynamic Album-Art Backdrop & Synced `.lrc` Lyrics** — Tints Now Playing softly from cover art colors and auto-scrolls sidecar `.lrc` lyric files (`LrcParser.kt`).
+- **Queue, Playlists & Equalizer** — Play Next, Add to Queue, custom Playlists, 5-band EQ, icon Shuffle/Repeat toggles, Play-Count tracking, and **Most Played / Recently Played** smart playlists.
 
-### Option 2 — Portable
+### Mobile UI & File Management
+- AirSilo **Lemongrass + Light / Dark / Auto** animated themes, swipeable navigation tabs, built-in **Folder Browser**, **Continue Watching** history, **Recycle Bin** (Restore / Permanent Delete), and Android 14+ **Predictive Back**.
 
-Grab `Chalchitra-Portable-<version>.zip` from the same Releases page. Extract anywhere and run `Chalchitra.exe`. No installation, no registry changes.
+### Building the Android APK
 
-## Building from source
+1. Open `chalchitra_android` in **Android Studio** and run **Build → Build APK(s)**, or via Gradle:
+   ```powershell
+   cd G:\Airsilo\apps\chalchitra-android
+   .\gradlew.bat assembleRelease
+   ```
+2. Output per-ABI (`arm64-v8a`, `armeabi-v7a`) and `universal` APKs appear in `app\build\outputs\apk\release\`.
 
-Requires **Python 3.11+** and **Git**.
+---
 
-### 1. Clone the repository
+## License
 
-git clone https://github.com/airsilo/chalchitra.git
-cd chalchitra
-2. Get the mpv engine
-Follow libs/README.md to download libmpv-2.dll and place it in libs/.
-
-3. Set up a virtual environment
-Git Bash:
-
-bash
-python -m venv venv
-source venv/Scripts/activate
-PowerShell:
-
-powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-4. Install dependencies
-bash
-pip install PySide6 python-mpv PyOpenGL Pillow pyinstaller
-5. Run from source
-bash
-python src/main.py
-Open a video with File → Open File, Ctrl+O, or drag-and-drop. You can also pass a path directly:
-
-bash
-python src/main.py "D:\path\to\video.mkv"
-Packaging
-Build the standalone app
-bash
-pyinstaller --clean --noconfirm Chalchitra.spec
-Output: dist/Chalchitra/Chalchitra.exe + _internal/ folder.
-
-Build the Windows installer (optional)
-Requires Inno Setup 7 — see installer/README.md.
-
-bash
-python installer/make_wizard_images.py
-"/c/Users/<you>/AppData/Local/Programs/Inno Setup 7/ISCC.exe" installer/Chalchitra.iss
-Output: dist/Chalchitra-Setup-<version>.exe.
-
-Keyboard shortcuts
-Key	Action
-Space	Play / pause
-← / →	Seek ∓5 s
-↑ / ↓	Seek ±30 s
-F	Toggle fullscreen
-Esc	Exit fullscreen
-M	Mute
-+ / -	Volume up / down
-A	Cycle audio track
-V	Cycle subtitle track
-Shift+V	Open subtitle settings
-[ / ]	Slow down / speed up
-\	Reset speed to 1×
-H	Cycle HDR mode
-N / P	Next / previous in playlist
-Ctrl+O	Open file
-Ctrl+Q	Quit
-Configuration
-All persistent settings live in a single INI file:
-
-text
-%LOCALAPPDATA%\Chalchitra\settings.ini
-It stores volume, speed, HDR mode, subtitle styling, window geometry, recent files, resume positions, and your last-used import folder. Delete the file to reset everything.
-
-Tech stack
-Component	Purpose
-PySide6	Qt 6 user interface
-python-mpv	Python bindings for libmpv
-mpv	Playback engine (embedded as libmpv-2.dll)
-Pillow	Icon generation from SVG
-Inno Setup	Windows installer
-License
-Chalchitra is licensed under the GNU General Public License v3.0. See LICENSE for the full text.
-
-You are free to use, modify, and redistribute Chalchitra under the terms of the GPL. If you distribute a modified version, you must make its source code available under the same license.
-
-Because Chalchitra dynamically links against libmpv (licensed under LGPL v2.1+), the two licenses are compatible — GPL v3 applications may link against LGPL libraries.
-
-Credits
-Playback engine: the mpv team
-
-Windows builds of libmpv: shinchiro/mpv-winbuild-cmake
-
-UI framework: the Qt Project
-
-Fonts: Roboto and Material Symbols by Google (Apache 2.0)
-
-Contributing
-Issues and pull requests are welcome at github.com/airsilo/chalchitra.
-
-Before opening an issue, please check the existing issues to avoid duplicates.
-
-<div align="center">
-Made by AirSilo
-
-</div> ```
-
+GNU General Public License v3.0. See [LICENSE](LICENSE). `libmpv` components are licensed under LGPL v2.1+.
